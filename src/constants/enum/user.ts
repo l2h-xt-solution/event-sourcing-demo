@@ -1,0 +1,9 @@
+export enum USER_STATUS {
+  ACTIVE = 'ACTIVE',
+  INACTIVE = 'INACTIVE',
+}
+
+export enum MEMBER_TYPE {
+  DEPOSIT = 'DEPOSIT',
+  CREDIT = 'CREDIT',
+}
