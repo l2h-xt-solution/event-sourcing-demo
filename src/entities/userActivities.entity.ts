@@ -15,4 +15,7 @@ export class UserActivityEntity extends BaseEntity {
 
   @Column({ name: 'data', type: 'json' })
   data: UserEntity | UserEntity[];
+
+  @Column({ name: 'old_data', type: 'json', nullable: true })
+  oldData?: UserEntity | UserEntity[];
 }

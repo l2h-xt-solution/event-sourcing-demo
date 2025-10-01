@@ -22,8 +22,8 @@ import { DataSourceService } from './infrastructure/dataSource/dataSource.servic
 import { DataSource } from 'typeorm';
 import { addTransactionalDataSource } from 'typeorm-transactional';
 import { UserModule } from './modules/user/user.module';
-import { CqrsModule } from '@nestjs/cqrs';
 import { UserActivityModule } from './modules/userActivity/userActivity.module';
+import { UserEventSourceModule } from './eventSource/user/userEventSource.module';
 
 @Module({
   imports: [
@@ -45,7 +45,7 @@ import { UserActivityModule } from './modules/userActivity/userActivity.module';
         return addTransactionalDataSource(dataSource);
       },
     }),
-    CqrsModule.forRoot(),
+    UserEventSourceModule,
     UserModule,
     UserActivityModule,
   ],

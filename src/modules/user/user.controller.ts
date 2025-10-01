@@ -2,6 +2,10 @@ import {
   Body,
   ClassSerializerInterceptor,
   Controller,
+  Delete,
+  Get,
+  Param,
+  Patch,
   Post,
   SerializeOptions,
   UseInterceptors,
@@ -21,5 +25,29 @@ export class UserController {
   @Post('')
   async createUser(@Body() payload: CreateUserPayload) {
     return this.userService.createUser(payload);
+  }
+
+  @UseInterceptors(ClassSerializerInterceptor)
+  @SerializeOptions({ type: UserEntity })
+  @Patch(':id')
+  async updateUser(
+    @Param('id') id: string,
+    @Body() payload: CreateUserPayload,
+  ) {
+    return this.userService.updateUser(id, payload);
+  }
+
+  @UseInterceptors(ClassSerializerInterceptor)
+  @SerializeOptions({ type: UserEntity })
+  @Get(':id')
+  async getUserById(@Param('id') id: string) {
+    return this.userService.getUserById(id);
+  }
+
+  @UseInterceptors(ClassSerializerInterceptor)
+  @SerializeOptions({ type: UserEntity })
+  @Delete(':id')
+  async deleteUser(@Param('id') id: string) {
+    return this.userService.deleteUser(id);
   }
 }

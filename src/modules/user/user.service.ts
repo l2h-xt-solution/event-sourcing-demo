@@ -5,16 +5,25 @@ import { UserEntity } from '@/entities/user.entity';
 import { Repository } from 'typeorm';
 import { MEMBER_TYPE } from '@/constants/enum/user';
 import { genSalt, hash } from 'bcrypt';
+import {
+  UserCreatedCommand,
+  UserCreatedCommandHandler,
+} from '@/eventSource/user/commands/createUser.command';
 import { BadRequestException } from '@/common/exception/badRequest.exception';
-import { CommandBus } from '@nestjs/cqrs';
-import { UserCommand } from '../userActivity/user.command';
+import { NotFoundException } from '@/common/exception/notFound.exception';
+import { UpdateUserPayload } from './dto/updateUser.payload';
+import {
+  UserUpdatedCommand,
+  UserUpdatedCommandHandler,
+} from '@/eventSource/user/commands/updateUser.command';
 
 @Injectable()
 export class UserService {
   constructor(
     @InjectRepository(UserEntity)
     private readonly userRepository: Repository<UserEntity>,
-    private readonly commandBus: CommandBus,
+    private readonly userCreatedCommandHandler: UserCreatedCommandHandler,
+    private readonly userUpdatedCommandHandler: UserUpdatedCommandHandler,
   ) {}
 
   async hashPassword(password: string) {
@@ -52,8 +61,39 @@ export class UserService {
 
     await this.userRepository.save(user);
 
-    await this.commandBus.execute(new UserCommand(user, 'create', 'POST'));
+    await this.userCreatedCommandHandler.execute(new UserCreatedCommand(user));
 
     return user;
+  }
+
+  async getUserById(id: string) {
+    const user = await this.userRepository.findOne({
+      where: {
+        id,
+      },
+    });
+
+    if (!user) {
+      throw new NotFoundException("User doesn't exists");
+    }
+
+    return user;
+  }
+
+  async updateUser(id: string, payload: UpdateUserPayload) {
+    const user = await this.getUserById(id);
+    const userUpdated = await this.userRepository.save({ ...user, ...payload });
+
+    await this.userUpdatedCommandHandler.execute(
+      new UserUpdatedCommand(userUpdated),
+    );
+
+    return userUpdated;
+  }
+
+  async deleteUser(id: string) {
+    const user = await this.getUserById(id);
+
+    await this.userRepository.softRemove(user);
   }
 }
