@@ -10,19 +10,19 @@ export class UserCreatedEvent implements IEvent, UserEntity {
   middleName: string;
   lastName: string;
   email: string;
-  phoneNumber?: string | undefined;
-  dayOfBirth?: Date | undefined;
+  phoneNumber?: string;
+  dayOfBirth?: Date;
   isTest: boolean;
   status: USER_STATUS;
-  password?: string | undefined;
-  deletedAt?: Date | undefined;
-  agentId?: string | undefined;
+  password?: string;
+  deletedAt?: Date;
+  agentId?: string;
   memberType: MEMBER_TYPE;
   createdAt: Date;
   updatedAt: Date;
-  createdBy?: string | undefined;
-  updatedBy?: string | undefined;
-  constructor(user: UserEntity) {
-    Object.assign(this, user);
+  createdBy?: string;
+  updatedBy?: string;
+  constructor(payload: UserEntity) {
+    Object.assign(this, payload);
   }
 }

@@ -16,6 +16,10 @@ import {
   UserUpdatedCommand,
   UserUpdatedCommandHandler,
 } from '@/eventSource/user/commands/updateUser.command';
+import {
+  UserDeletedCommand,
+  UserDeletedCommandHandler,
+} from '@/eventSource/user/commands/deleteUser.command';
 
 @Injectable()
 export class UserService {
@@ -24,6 +28,7 @@ export class UserService {
     private readonly userRepository: Repository<UserEntity>,
     private readonly userCreatedCommandHandler: UserCreatedCommandHandler,
     private readonly userUpdatedCommandHandler: UserUpdatedCommandHandler,
+    private readonly userDeletedCommandHandler: UserDeletedCommandHandler,
   ) {}
 
   async hashPassword(password: string) {
@@ -94,6 +99,10 @@ export class UserService {
   async deleteUser(id: string) {
     const user = await this.getUserById(id);
 
-    await this.userRepository.softRemove(user);
+    const userDeleted = await this.userRepository.softRemove(user);
+
+    await this.userDeletedCommandHandler.execute(
+      new UserDeletedCommand(userDeleted),
+    );
   }
 }

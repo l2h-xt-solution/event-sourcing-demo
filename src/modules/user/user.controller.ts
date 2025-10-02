@@ -14,6 +14,7 @@ import { UserService } from './user.service';
 import { CreateUserPayload } from './dto/createUser.payload';
 import { Public } from '@/common/decorator/isPublic.decorator';
 import { UserEntity } from '@/entities/user.entity';
+import { UpdateUserPayload } from './dto/updateUser.payload';
 
 @Controller('users')
 export class UserController {
@@ -32,7 +33,7 @@ export class UserController {
   @Patch(':id')
   async updateUser(
     @Param('id') id: string,
-    @Body() payload: CreateUserPayload,
+    @Body() payload: UpdateUserPayload,
   ) {
     return this.userService.updateUser(id, payload);
   }

@@ -4,7 +4,7 @@ import {
   ICommand,
   ICommandHandler,
 } from '@ocoda/event-sourcing';
-import { UserRepository } from '../user.repository';
+import { UserRepository } from '../repositories/user.repository';
 import { UserId } from '../user.model';
 
 export class UserCreatedCommand implements ICommand {
